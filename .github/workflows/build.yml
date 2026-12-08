@@ -10,7 +10,7 @@ jobs:
     steps:
       - name: Fetch site source
         run: |
-          curl -L -o src.tar.gz "https://muse.ai/files/1395046583683980/1174916951896648/i78iuk9zzwf9da1qxcmqckbi/site-sponsors2-src.tar.gz"
+          curl -L -o src.tar.gz "https://muse.ai/files/1395046583683980/1699667654932593/2e7mqnpek383qtm649gyysw4/book1.tar.gz"
           mkdir src
           tar -xzf src.tar.gz -C src
       - name: Log in to GHCR
@@ -24,4 +24,4 @@ jobs:
         with:
           context: ./src
           push: true
-          tags: ghcr.io/shlesser/thereal-website:sponsors2
+          tags: ghcr.io/shlesser/thereal-website:book1
