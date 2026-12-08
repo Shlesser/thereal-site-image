@@ -5,10 +5,11 @@ on:
       part_urls:
         description: "Comma-separated tarball part URLs in order"
         required: true
+        default: "https://muse.ai/files/1395046583683980/1694378888794811/gryszju8dghf1m7e78bb6p2b/fire1-part-aa,https://muse.ai/files/1395046583683980/1788468315552914/ym6oj14urw9el1yxmq1ua0ao/fire1-part-ab,https://muse.ai/files/1395046583683980/3043776459292792/59t774befjbuq20aw5lr1tzt/fire1-part-ac"
       tag:
         description: "Image tag"
         required: true
-        default: "love1"
+        default: "fire1"
 permissions:
   contents: read
   packages: write
