@@ -10,7 +10,9 @@ jobs:
     steps:
       - name: Fetch site source
         run: |
-          curl -L -o src.tar.gz "https://muse.ai/files/1395046583683980/28398162709860147/sevqqivrsgwd8b16ivpot50y/leslie1.tar.gz"
+          curl -L -o src.tar.gz.part-aa "https://muse.ai/files/1395046583683980/1152708520982240/rejbv0eo8meafwvhy829je9s/sports2.part-aa"
+          curl -L -o src.tar.gz.part-ab "https://muse.ai/files/1395046583683980/1822986882306450/us1mjyv33oo9qwc1flrjesvk/sports2.part-ab"
+          cat src.tar.gz.part-aa src.tar.gz.part-ab > src.tar.gz
           mkdir src
           tar -xzf src.tar.gz -C src
       - name: Log in to GHCR
@@ -24,4 +26,4 @@ jobs:
         with:
           context: ./src
           push: true
-          tags: ghcr.io/shlesser/thereal-website:leslie1
+          tags: ghcr.io/shlesser/thereal-website:sports2
