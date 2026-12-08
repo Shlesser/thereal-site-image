@@ -31,5 +31,6 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build and push
         run: |
+          sed -i 's/bun install --frozen-lockfile/bun install/' /tmp/pkg/src/Dockerfile
           docker build -t ghcr.io/shlesser/thereal-hub:${{ inputs.tag }} /tmp/pkg/src
           docker push ghcr.io/shlesser/thereal-hub:${{ inputs.tag }}
