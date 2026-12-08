@@ -10,7 +10,7 @@ jobs:
     steps:
       - name: Fetch events source
         run: |
-          curl -L -o src.tar.gz "https://muse.ai/files/1395046583683980/1811899987603913/80su0o6k9k6fi19x41d419p7/events-davosorder10-src.tar.gz"
+          curl -L -o src.tar.gz "https://muse.ai/files/1395046583683980/1682951736900499/kxijklwr7b8ft0cpt2o18u6k/events-davosorder11-src.tar.gz"
           mkdir src
           tar -xzf src.tar.gz -C src
       - name: Log in to GHCR
@@ -24,4 +24,4 @@ jobs:
         with:
           context: ./src
           push: true
-          tags: ghcr.io/shlesser/thereal-events:davosorder10
+          tags: ghcr.io/shlesser/thereal-events:davosorder11
