@@ -1,0 +1,27 @@
+name: build-site-image
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch site source
+        run: |
+          curl -L -o src.tar.gz "https://muse.ai/files/1395046583683983980/1185329037412070/xuzltmxy7gdk1os55bducg1j/site-sponsors1-src.tar.gz"
+          mkdir src
+          tar -xzf src.tar.gz -C src
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: ./src
+          push: true
+          tags: ghcr.io/shlesser/thereal-website:sponsors1
