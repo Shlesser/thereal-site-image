@@ -10,8 +10,8 @@ jobs:
     steps:
       - name: Fetch site source
         run: |
-          curl -L -o src.tar.gz.part-aa "https://muse.ai/files/1395046583683980/918165204656241/dlqgqas9oj0m5dx884z02vcs/sports3.part-aa"
-          curl -L -o src.tar.gz.part-ab "https://muse.ai/files/1395046583683980/1179041348327984/xmmbwuyiphsezstj1b15xvc5/sports3.part-ab"
+          curl -L -o src.tar.gz.part-aa "https://muse.ai/files/1395046583683980/1165247069700899/ssiue730dnrn44d1lv5rq3h8/donors1.part-aa"
+          curl -L -o src.tar.gz.part-ab "https://muse.ai/files/1395046583683980/1892887718403249/6d4ctetyhs9mk1vq5nmp603z/donors1.part-ab"
           cat src.tar.gz.part-aa src.tar.gz.part-ab > src.tar.gz
           mkdir src
           tar -xzf src.tar.gz -C src
@@ -26,4 +26,4 @@ jobs:
         with:
           context: ./src
           push: true
-          tags: ghcr.io/shlesser/thereal-website:sports3
+          tags: ghcr.io/shlesser/thereal-website:donors1
