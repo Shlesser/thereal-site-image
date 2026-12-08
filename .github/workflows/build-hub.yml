@@ -1,0 +1,35 @@
+name: build-hub
+on:
+  workflow_dispatch:
+    inputs:
+      part_urls:
+        description: "Comma-separated tarball part URLs in order"
+        required: true
+      tag:
+        description: "Image tag"
+        required: true
+        default: "love1"
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and reassemble
+        run: |
+          mkdir -p /tmp/pkg/src
+          i=0
+          IFS=',' read -ra URLS <<< "${{ inputs.part_urls }}"
+          for u in "${URLS[@]}"; do curl -fsSL "$u" -o /tmp/pkg/part-$i; i=$((i+1)); done
+          cat /tmp/pkg/part-0 /tmp/pkg/part-1 /tmp/pkg/part-2 > /tmp/pkg/hub.tar.gz
+          tar -xzf /tmp/pkg/hub.tar.gz -C /tmp/pkg/src
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push
+        run: |
+          docker build -t ghcr.io/shlesser/thereal-hub:${{ inputs.tag }} /tmp/pkg/src
+          docker push ghcr.io/shlesser/thereal-hub:${{ inputs.tag }}
