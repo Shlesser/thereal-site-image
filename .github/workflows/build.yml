@@ -10,7 +10,7 @@ jobs:
     steps:
       - name: Fetch site source
         run: |
-          curl -L -o src.tar.gz "https://muse.ai/files/1395046583683983980/1185329037412070/xuzltmxy7gdk1os55bducg1j/site-sponsors1-src.tar.gz"
+          curl -L -o src.tar.gz "https://muse.ai/files/1395046583683980/1185329037412070/xuzltmxy7gdk1os55bducg1j/site-sponsors1-src.tar.gz"
           mkdir src
           tar -xzf src.tar.gz -C src
       - name: Log in to GHCR
